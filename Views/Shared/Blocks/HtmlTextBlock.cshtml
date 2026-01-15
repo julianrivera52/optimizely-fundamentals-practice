@@ -1,0 +1,5 @@
+﻿@model HtmlTextBlock
+
+<div class="html-text-block team-@Model.Team?.ToLower()">
+    @Html.PropertyFor(m => m.HtmlContent)
+</div>
