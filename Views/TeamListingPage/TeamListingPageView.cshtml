@@ -1,0 +1,14 @@
+﻿@using Projects.ViewModels
+@model TeamListingPageViewModel
+
+<h1>@Model.CurrentPage.Name</h1>
+
+<div class="team-grid">
+    @foreach (var contact in Model.Contacts)
+    {
+        <div class="team-member">
+            <h3>@contact.Name</h3>
+            <p>@contact.Role</p>
+        </div>
+    }
+</div>

@@ -1,6 +1,8 @@
-using System.ComponentModel.DataAnnotations;
-using Projects.Business.Rendering;
+using EPiServer.Shell.ObjectEditing;
 using EPiServer.Web;
+using Projects.Business.Rendering;
+using Projects.Business.SelectionFactories;
+using System.ComponentModel.DataAnnotations;
 
 namespace Projects.Models.Pages;
 
@@ -30,4 +32,20 @@ public class ContactPage : SitePageData, IContainerPage
            GroupName = Globals.GroupNames.Contact,
            Order = 50)]
     public virtual ContentArea MainContentArea { get; set; }
+
+    [Display(
+    Name = "Team",
+    Description = "Team the person belongs to",
+    GroupName = SystemTabNames.Content,
+    Order = 30)]
+    [SelectOne(SelectionFactoryType = typeof(TeamSelectionFactory))]
+    public virtual string Team { get; set; }
+
+    [Display(
+    Name = "Role",
+    Description = "Role of the person",
+    GroupName = SystemTabNames.Content,
+    Order = 20
+)]
+    public virtual string Role { get; set; }
 }
